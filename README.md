@@ -23,6 +23,15 @@
 
 The CLIs are full agents (they can read and write files, run tools, use MCP servers, etc.). Each one runs inside its own **working folder**, which you can change per connector in Settings. The default is `%APPDATA%\omnideck\cli-workspace`.
 
+## Download
+
+Grab the latest Windows build from **[Releases](https://github.com/herbidesigner/Yours-LLM/releases/latest)**:
+
+- `OmniDeck-Setup-x.y.z.exe`: installer (Start menu shortcut, uninstaller)
+- `OmniDeck-Portable-x.y.z.exe`: single file, no install needed
+
+> The builds are not code-signed yet, so Windows SmartScreen may warn you. Click **More info → Run anyway**.
+
 ## Quick start (development)
 
 Requirements: **Windows 10/11** and **Node.js 20+**.
@@ -44,6 +53,17 @@ npm run dist
 ```
 
 The NSIS installer and a portable `.exe` are written to `release/`.
+
+### Publishing a release
+
+Releases are built automatically by GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)):
+
+```powershell
+npm version patch          # bumps package.json and creates a tag like v0.1.1
+git push --follow-tags     # CI builds the installers and publishes the GitHub Release
+```
+
+Every push to `main` and every pull request is also type-checked and built. The installers are attached to the workflow run as artifacts.
 
 ## Setting up providers
 

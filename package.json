@@ -6,6 +6,11 @@
   "main": "out/main/index.js",
   "author": "OmniDeck contributors",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/herbidesigner/Yours-LLM.git"
+  },
+  "homepage": "https://github.com/herbidesigner/Yours-LLM",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
@@ -31,7 +36,17 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "OmniDeck-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "OmniDeck-Portable-${version}.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "herbidesigner",
+      "repo": "Yours-LLM",
+      "releaseType": "release"
     }
   },
   "dependencies": {
