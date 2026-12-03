@@ -30,7 +30,18 @@ jobs:
       - name: Build app
         run: npm run build
 
-      # On version tags (v1.2.3): build installers and publish them to a GitHub Release.
+      # On version tags (v1.2.3): create the GitHub Release first, so electron-builder's
+      # parallel uploads all attach to it instead of racing to create duplicate releases.
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "OmniDeck $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Then build installers and upload them to that release.
       - name: Package & publish release
         if: startsWith(github.ref, 'refs/tags/v')
         run: npx electron-builder --win --publish always
