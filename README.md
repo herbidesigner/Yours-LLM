@@ -28,8 +28,8 @@ The CLIs are full agents (they can read and write files, run tools, use MCP serv
 Requirements: **Windows 10/11** and **Node.js 20+**.
 
 ```powershell
-git clone <your-fork-url> omnideck
-cd omnideck
+git clone https://github.com/herbidesigner/Yours-LLM.git
+cd Yours-LLM
 npm install
 npm run dev
 ```
